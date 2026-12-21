@@ -1,0 +1,4 @@
+[
+  {"id": "n01", "title": "EXAMPLE - replace with a real notice title", "text_file": "n01.txt",
+   "split": "tune", "deadlines": ["2026-01-10"], "programme": "ALL", "semester": "3"}
+]

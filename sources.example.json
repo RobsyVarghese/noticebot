@@ -1,0 +1,8 @@
+[
+  {"name": "St Berchmans College",
+   "listing_url": "https://REPLACE-WITH-COLLEGE-NOTICE-PAGE",
+   "item_selector": "REPLACE-WITH-CSS-SELECTOR-FOR-NOTICE-LINKS, e.g. div.notices a"},
+  {"name": "MG University",
+   "listing_url": "https://REPLACE-WITH-MGU-NOTICE-PAGE",
+   "item_selector": "REPLACE-WITH-CSS-SELECTOR"}
+]
