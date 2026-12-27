@@ -42,7 +42,7 @@ def test_ai_normalise_rejects_bad_values():
     r = ai.normalise_result({"programme": "Made Up", "semester": "99", "summary_en": "x",
                              "deadlines": [{"description": "ok", "due_date": "2026-01-05"},
                                            {"description": "bad", "due_date": "soon"}]})
-    assert r["programme"] == "ALL" and r["semester"] == "ALL"
+    assert r["programme"] == "OTHER" and r["semester"] == "ALL"
     assert r["deadlines"] == [{"description": "ok", "due_date": "2026-01-05"}]
 
 

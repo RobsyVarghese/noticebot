@@ -19,6 +19,7 @@ from noticebot.db import Repository
 from noticebot.telegram_api import make_sender
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
+logging.getLogger("httpx").setLevel(logging.WARNING)
 
 
 def main(argv):

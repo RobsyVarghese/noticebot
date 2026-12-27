@@ -14,7 +14,9 @@ COMBINED_PROMPT = """You process official college notices for students.
 Today's date is {today}. Return ONLY JSON with exactly these keys:
   "summary_en": 2-3 sentence English summary of what students must know or do,
   "summary_ml": the same summary in natural Malayalam,
-  "programme": one of {programmes} or "ALL" if the notice applies to every programme,
+  "programme": one of {programmes}, or "ALL" only if the notice clearly applies to students of
+               every programme, or "OTHER" if it is for a programme not in that list
+               (for example B.Arch, LLB, M.Ed, B.Tech),
   "semester": one of {semesters} or "ALL" if it applies to every semester,
   "deadlines": list of {{"description": short text, "due_date": "YYYY-MM-DD"}} for every
                date by which students must act (fee, registration, submission). Use [] if none.
@@ -77,7 +79,9 @@ def normalise_result(data, programmes=None, semesters=None):
     """Validate model output so bad values never reach the database."""
     programmes = programmes or config.PROGRAMMES
     semesters = semesters or config.SEMESTERS
-    programme = data.get("programme") if data.get("programme") in programmes else "ALL"
+    raw = data.get("programme")
+    # a programme we do not offer (e.g. B.Arch) is "OTHER": stored, searchable, never broadcast
+    programme = raw if (raw in programmes or raw == "ALL") else ("OTHER" if raw else "ALL")
     semester = str(data.get("semester")) if str(data.get("semester")) in semesters else "ALL"
     deadlines = []
     for d in data.get("deadlines") or []:
