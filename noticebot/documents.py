@@ -9,7 +9,7 @@ def normalise(text):
     return re.sub(r"[ \t]+", " ", re.sub(r"\n{3,}", "\n\n", text or "")).strip()
 
 
-def ocr_image(img, lang="eng"):
+def ocr_image(img, lang="eng+mal"):
     import pytesseract
     return pytesseract.image_to_string(img, lang=lang)
 
