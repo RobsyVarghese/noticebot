@@ -19,7 +19,8 @@ Today's date is {today}. Return ONLY JSON with exactly these keys:
                (for example B.Arch, LLB, M.Ed, B.Tech),
   "semester": one of {semesters} or "ALL" if it applies to every semester,
   "deadlines": list of {{"description": short text, "due_date": "YYYY-MM-DD"}} for every
-               date by which students must act (fee, registration, submission). Use [] if none.
+               date by which students must act (fee, registration, submission). Do NOT include exam
+               dates, timetable dates, publication dates or event dates. Use [] if none.
 Only use information in the notice. If a date has no year, assume the nearest upcoming one.
 
 TITLE: {title}

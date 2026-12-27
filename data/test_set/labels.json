@@ -1,4 +1,834 @@
 [
-  {"id": "n01", "title": "EXAMPLE - replace with a real notice title", "text_file": "n01.txt",
-   "split": "tune", "deadlines": ["2026-01-10"], "programme": "ALL", "semester": "3"}
+ {
+  "id": "n01",
+  "title": "EXAM TIME TABLE 2026",
+  "url": "https://sbcollege.ac.in/exam-time-table-2026/",
+  "text_file": "n01.txt",
+  "split": "tune",
+  "deadlines": [],
+  "programme": "ALL",
+  "semester": "ALL",
+  "checked": true
+ },
+ {
+  "id": "n02",
+  "title": "MBA ADMISSIONS 2027-28 -APPLY ONLINE",
+  "url": "https://sites.google.com/sbcollege.ac.in/mbaadmissions2024/home",
+  "text_file": "n02.txt",
+  "split": "tune",
+  "deadlines": [],
+  "programme": "OTHER",
+  "semester": "ALL",
+  "checked": true
+ },
+ {
+  "id": "n03",
+  "title": "BERCHMANS AWARD 2026",
+  "url": "https://sbcollege.ac.in/news/berchmans-award-29th-edition/",
+  "text_file": "n03.txt",
+  "split": "test",
+  "deadlines": [],
+  "programme": "ALL",
+  "semester": "ALL",
+  "checked": true
+ },
+ {
+  "id": "n04",
+  "title": "LIS Publications Portal",
+  "url": "https://sites.google.com/sbcollege.ac.in/lispublicationsportal/home",
+  "text_file": "n04.txt",
+  "split": "test",
+  "deadlines": [],
+  "programme": "Library Science",
+  "semester": "ALL",
+  "checked": true
+ },
+ {
+  "id": "n05",
+  "title": "9558/EA 1/3/2019/EA 1- Internal Redo-Modified Fee Notification - 2022-2023 Admission Three Year Unitary LLB Students and 2020-2021 Admission Five Year LLB Students",
+  "url": "https://www.mgu.ac.in/uploads/2026/12/Internal-Redo-2023-Admission-3-Year-Unitary-LLB.pdf?x92693",
+  "text_file": "n05.txt",
+  "split": "test",
+  "deadlines": [
+   "2026-12-30"
+  ],
+  "programme": "OTHER",
+  "semester": "ALL",
+  "checked": true
+ },
+ {
+  "id": "n06",
+  "title": "49030/EA 1/1/2019/EA 1- I Semester M.Ed. (Special Education – Learning Disability) (2 Year Programme - 2026 Admission Regular / 2025 Admission Supplementary) Exams",
+  "url": "https://www.mgu.ac.in/uploads/2026/12/I-Semester-M.Ed-Special-Education-Learning-Disability2026-Admission.pdf?x92693",
+  "text_file": "n06.txt",
+  "split": "tune",
+  "deadlines": [
+   "2026-12-24",
+   "2026-12-26",
+   "2026-12-28"
+  ],
+  "programme": "OTHER",
+  "semester": "1",
+  "checked": true
+ },
+ {
+  "id": "n07",
+  "title": "I–X Semester Five-Year BA/BBA/BCom LL.B (2011–2017 admissions)-Internal Redo- Fee Notification",
+  "url": "https://www.mgu.ac.in/uploads/2026/12/4853-EA_1-3-2019-EA_1-2011-Regulations-Internal-Redo.pdf?x92693",
+  "text_file": "n07.txt",
+  "split": "tune",
+  "deadlines": [
+   "2027-01-18"
+  ],
+  "programme": "OTHER",
+  "semester": "ALL",
+  "checked": true
+ },
+ {
+  "id": "n08",
+  "title": "Fee Date Extension - I Semester Integrated M.A / M.Sc Programmes - (Integrated M.A Programme in Languages - English/ Integrated M.Sc programme in Basic Sciences- Physics/ Integrated M.Sc programme in Basic Sciences - Chemistry/ Integrated M.Sc programme in Basic Sciences - Statistics/ Integrated M.Sc programme in Computer Science - Artificial Intelligence & Machine Learning/ Integrated M.Sc programme in Computer Science - Data Science) -2026 Admission Regular/ 2025 Admissions Improvement/ 2025, 2024, 2023, 2022, 2021 & 2020 Admissions Supplementary Examinations, December 2026",
+  "url": "https://www.mgu.ac.in/uploads/2026/12/Isem-IPG-fee-date-extension.pdf?x92693",
+  "text_file": "n08.txt",
+  "split": "test",
+  "deadlines": [
+   "2026-12-22",
+   "2026-12-23",
+   "2026-12-24"
+  ],
+  "programme": "OTHER",
+  "semester": "1",
+  "checked": true
+ },
+ {
+  "id": "n09",
+  "title": "I Semester Postgraduate Executive Programmes(PG DLLE), 2025 Admission",
+  "url": "https://www.mgu.ac.in/uploads/2026/12/pg-dlle-fees.pdf?x92693",
+  "text_file": "n09.txt",
+  "split": "test",
+  "deadlines": [
+   "2027-01-04",
+   "2027-01-05",
+   "2027-01-06"
+  ],
+  "programme": "OTHER",
+  "semester": "1",
+  "checked": true
+ },
+ {
+  "id": "n10",
+  "title": "Fee Notification - IV Semester CBCSS (2016, 2015 & 2014 Admissions Final Mercy Chance /2013 Admission Last & Final Special Mercy Chance) & IV Semester CBCSS B.Sc. Cyber Forensic (2018 Admission First Mercy Chance/ 2017 Admission Second Mercy Chance/ 2016, 2015 & 2014 Admissions Final Mercy Chance) Undergraduate Examinations, December 2026",
+  "url": "https://www.mgu.ac.in/uploads/2026/12/IV-CBCSS-2013-to-2016-Adm-Fee-Not-Dec2026.pdf?x92693",
+  "text_file": "n10.txt",
+  "split": "test",
+  "deadlines": [
+   "2027-01-18",
+   "2027-01-20",
+   "2027-01-22"
+  ],
+  "programme": "OTHER",
+  "semester": "4",
+  "checked": true
+ },
+ {
+  "id": "n11",
+  "title": "V Semester B.Arch. (2024 Admission Regular & 2019 - 2023 Admissions Supplementary) Degree Examinations- Fees cum Time Table Notification",
+  "url": "https://www.mgu.ac.in/uploads/2026/12/102939-EA_1-3-2022-EA_1.pdf?x92693",
+  "text_file": "n11.txt",
+  "split": "tune",
+  "deadlines": [
+   "2026-12-28",
+   "2026-12-29",
+   "2026-12-30",
+   "2027-01-07"
+  ],
+  "programme": "OTHER",
+  "semester": "5",
+  "checked": true
+ },
+ {
+  "id": "n12",
+  "title": "III Semester B.Arch. (2025 Admission Regular & 2019 - 2024 Admissions Supplementary) Degree Examinations- Fees Cum Time Table Notification",
+  "url": "https://www.mgu.ac.in/uploads/2026/12/13589-EA_1-3-2019-EA_1-1.pdf?x92693",
+  "text_file": "n12.txt",
+  "split": "tune",
+  "deadlines": [
+   "2026-12-22",
+   "2026-12-23",
+   "2026-12-24"
+  ],
+  "programme": "OTHER",
+  "semester": "3",
+  "checked": true
+ },
+ {
+  "id": "n13",
+  "title": "I Semester Integrated M.A / M.Sc Programmes - (Integrated M.A Programme in Languages -English/ Integrated M.Sc programme in Basic Sciences- Physics/ Integrated M.Sc programme in Basic Sciences -Chemistry/ Integrated M.Sc programme in Basic Sciences - Statistics/ Integrated M.Sc programme in Computer Science - Artificial Intelligence & Machine Learning/ Integrated M.Sc programme in Computer Science - Data Science) -2026 Admission Regular/ 2025 Admissions Improvement/ 2025, 2024, 2023, 2022, 2021 & 2020 Admissions Supplementary Examinations, December 2026 is extended to 21.12.2026 (without fine), 22.12.2026 (with a fine of ₹685 /-) and 23.12.2026 (with a superfine of ₹1355/-).",
+  "url": "https://www.mgu.ac.in/uploads/2026/12/integrated-pg-.pdf?x92693",
+  "text_file": "n13.txt",
+  "split": "test",
+  "deadlines": [
+   "2026-12-21",
+   "2026-12-22",
+   "2026-12-23"
+  ],
+  "programme": "OTHER",
+  "semester": "1",
+  "checked": true
+ },
+ {
+  "id": "n14",
+  "title": "I Semester Master of Arts in Tourism and Aviation Management (PGCSS) (2026 Admission Regular) degree examinations, December 2026",
+  "url": "https://www.mgu.ac.in/uploads/2026/12/FEES-MA-TAM.pdf?x92693",
+  "text_file": "n14.txt",
+  "split": "test",
+  "deadlines": [
+   "2026-12-17",
+   "2026-12-18",
+   "2026-12-19"
+  ],
+  "programme": "OTHER",
+  "semester": "1",
+  "checked": true
+ },
+ {
+  "id": "n15",
+  "title": "I Semester Five Year Integrated BA LL.B (Hons) programme 2026 Admission Regular, 2019- 2025 Admissions Supplementary, 2018 Admission First Mercy Chance/ Five Year Integrated Double Degree BA LLB (Honours) programme 2017 Admissions Second Mercy Chance, 2016 Admissions Final Mercy Chance/ Five Year Integrated BBA LLB (Hons) programme 2026 Admission Regular, 2019 - 2025 Admissions Supplementary, 2018 Admission First Mercy Chance / Five Year Integrated Double Degree BBA LLB (Honours) programme 2017 Admission Second Mercy Chance, 2016 Admission Final Mercy Chance/ Five Year Integrated B.Com LLB (Hons) programme 2026 Admission Regular, 2019 - 2025 Admissions Supplementary, 2018 Admission First Mercy Chance, Five Year Integrated Double Degree B.Com LLB (Honours) programme 2017 Admission Second Mercy Chance, 2016 Admission Final Mercy Chance- Fee Date Extension Notification",
+  "url": "https://www.mgu.ac.in/uploads/2026/12/4853-EA_1-3-2019-EA_15-year-Fee-Date-Extn.pdf?x92693",
+  "text_file": "n15.txt",
+  "split": "test",
+  "deadlines": [
+   "2026-12-28",
+   "2026-12-29",
+   "2026-12-30"
+  ],
+  "programme": "OTHER",
+  "semester": "1",
+  "checked": true
+ },
+ {
+  "id": "n16",
+  "title": "I - X Semester Five Year Integrated BA/B.Com/BBA LLB (Hons.) programme (2020 and 2021 Admissions)- Internal Redo Notification",
+  "url": "https://www.mgu.ac.in/uploads/2026/12/4853-EA_1-3-2019-EA_1.pdf?x92693",
+  "text_file": "n16.txt",
+  "split": "tune",
+  "deadlines": [
+   "2026-12-21"
+  ],
+  "programme": "OTHER",
+  "semester": "ALL",
+  "checked": true
+ },
+ {
+  "id": "n17",
+  "title": "I - VI Semester Three Year Unitary LLB Degree ( 2022 & 2023 Admissions)- Internal Redo- Fee Notification",
+  "url": "https://www.mgu.ac.in/uploads/2026/12/3-year-internal-redo.pdf?x92693",
+  "text_file": "n17.txt",
+  "split": "tune",
+  "deadlines": [
+   "2026-12-21"
+  ],
+  "programme": "OTHER",
+  "semester": "ALL",
+  "checked": true
+ },
+ {
+  "id": "n18",
+  "title": "I Semester Three Year Unitary LLB - 2026 Admission Regular, 2021 - 2025 Admissions Supplementary, 2020 Admission First Mercy Chance/ 2019 Admission Second Mercy Chance, 2018 Admission Final Mercy Chance Examinations- Fee Date Extension Notification",
+  "url": "https://www.mgu.ac.in/uploads/2026/12/9558-EA_1-3-2019-EA_1-3-yr-Fee-Date-Extn.pdf?x92693",
+  "text_file": "n18.txt",
+  "split": "test",
+  "deadlines": [
+   "2026-12-28",
+   "2026-12-29",
+   "2026-12-30"
+  ],
+  "programme": "OTHER",
+  "semester": "1",
+  "checked": true
+ },
+ {
+  "id": "n19",
+  "title": "III Semester M.Ed. (Special Education – Intellectual Disability) (2 Year – 2025 Admission Regular / 2024, 2023 Admission Supplementary, 2022 Admission First Mercy Chance, 2021 Admission Second Mercy Chance, 2020 Admission Final Mercy Chance)",
+  "url": "https://www.mgu.ac.in/uploads/2026/12/III-Semester-M.Ed-Special-Education-Intellectual-Disability.pdf?x92693",
+  "text_file": "n19.txt",
+  "split": "test",
+  "deadlines": [
+   "2026-12-09",
+   "2026-12-10",
+   "2026-12-11"
+  ],
+  "programme": "OTHER",
+  "semester": "3",
+  "checked": true
+ },
+ {
+  "id": "n20",
+  "title": "VI Semester M.Sc. Medical Biochemistry (2023 Admission Regular,2020 - 2022 Admissions Supplementary , 2019 Admission First Mercy Chance, 2018 Admission Second Mercy Chance & 2017 Admission Final Mercy Chance Degree Examinations - Fees cum Time Table Notification",
+  "url": "https://www.mgu.ac.in/uploads/2026/12/VI-semester-M.Sc-Medical-Biochemistry-Fee-Notification-1.pdf?x92693",
+  "text_file": "n20.txt",
+  "split": "test",
+  "deadlines": [
+   "2026-12-15",
+   "2026-12-16",
+   "2026-12-17"
+  ],
+  "programme": "OTHER",
+  "semester": "6",
+  "checked": true
+ },
+ {
+  "id": "n21",
+  "title": "Fee Notification - I Semester Integrated M.A / M.Sc Programmes - (Integrated M.A Programme in Languages -English/ Integrated M.Sc programme in Basic Sciences- Physics/ Integrated M.Sc programme in Basic Sciences -Chemistry/ Integrated M.Sc programme in Basic Sciences - Statistics/ Integrated M.Sc programme in Computer Science - Artificial Intelligence & Machine Learning/ Integrated M.Sc programme in Computer Science - Data Science) -2026 Admission Regular/ 2025 Admissions Improvement/ 2025, 2024, 2023, 2022, 2021 & 2020 Admissions Supplementary Examinations, December 2026",
+  "url": "https://www.mgu.ac.in/uploads/2026/12/I-sem-IPG-2026-Adm-Fee-Noti.pdf?x92693",
+  "text_file": "n21.txt",
+  "split": "tune",
+  "deadlines": [
+   "2026-12-16",
+   "2026-12-17",
+   "2026-12-18"
+  ],
+  "programme": "OTHER",
+  "semester": "1",
+  "checked": true
+ },
+ {
+  "id": "n22",
+  "title": "First Semester Three Year Unitary LLB (2026 Admission Regular, 2021-2025 Admission Supplementary, 2020 Admission First Mercy Chance, 2019 Admission Second Mercy Chance, 2018 Admission Final Mercy Chance Examinations - Fee Notification",
+  "url": "https://www.mgu.ac.in/uploads/2026/12/9558-EA_1-3-2019-EA_1-.pdf?x92693",
+  "text_file": "n22.txt",
+  "split": "tune",
+  "deadlines": [
+   "2026-12-10",
+   "2026-12-11",
+   "2026-12-14",
+   "2026-12-15",
+   "2026-12-16",
+   "2026-12-17"
+  ],
+  "programme": "OTHER",
+  "semester": "1",
+  "checked": true
+ },
+ {
+  "id": "n23",
+  "title": "I Semester Five Year Integrated BA LL.B (Hons) programme 2026 Admission Regular, 2019-2025 Admissions Supplementary, 2018 Admission First Mercy Chance/ Five Year Integrated Double Degree BA LLB (Honours) programme 2017 Admissions Second Mercy Chance, 2016 Admissions Final Mercy Chance/ Five Year Integrated BBA LLB (Hons) programme 2026 Admission Regular, 2019 - 2025 Admissions Supplementary, 2018 Admission First Mercy Chance / Five Year Integrated Double Degree BBA LLB (Honours) programme 2017 Admission Second Mercy Chance, 2016 Admission Final Mercy Chance/ Five Year Integrated B.Com LLB (Hons) programme 2026 Admission Regular, 2019 - 2025 Admissions Supplementary, 2018 Admission First Mercy Chance, Five Year Integrated Double Degree B.Com LLB (Honours) programme 2017 Admission Second Mercy Chance, 2016 Admission Final Mercy Chance- Fee Notification",
+  "url": "https://www.mgu.ac.in/uploads/2026/12/4853-EA_1-3-2019-EA_1-.pdf?x92693",
+  "text_file": "n23.txt",
+  "split": "test",
+  "deadlines": [
+   "2026-12-10",
+   "2026-12-11",
+   "2026-12-14",
+   "2026-12-15",
+   "2026-12-16",
+   "2026-12-17"
+  ],
+  "programme": "OTHER",
+  "semester": "1",
+  "checked": true
+ },
+ {
+  "id": "n24",
+  "title": "III Semester M.A/M.Sc./M.Com PRIVATE REGISTRATION (2024, 2023, 2022, 2021 & 2020 Admissions Re-appearance / 2019 Admission First Mercy Chance ) Degree Examinations, November 2026",
+  "url": "https://www.mgu.ac.in/uploads/2026/12/i-pg-pvt-inclusion.pdf?x92693",
+  "text_file": "n24.txt",
+  "split": "test",
+  "deadlines": [
+   "2026-12-02"
+  ],
+  "programme": "OTHER",
+  "semester": "3",
+  "checked": true
+ },
+ {
+  "id": "n25",
+  "title": "B.Arch Degree Examinations- CV Camp Fee Modified Notification",
+  "url": "https://www.mgu.ac.in/uploads/2026/12/13589-EA_1-3-2019-EA_1.pdf?x92693",
+  "text_file": "n25.txt",
+  "split": "test",
+  "deadlines": [],
+  "programme": "OTHER",
+  "semester": "ALL",
+  "checked": true
+ },
+ {
+  "id": "n26",
+  "title": "Fee Cum TimeTable Notification - I Semester B.Lib.I.Sc (2026 Admission Regular/ 2025 Admission Supplementary/ 2024 Admission First Mercy Chance) & I Semester B.L.I.Sc (2023 Admission Second Mercy Chance & 2022 Admissions Final Mercy Chance) Examinations, December 2026",
+  "url": "https://www.mgu.ac.in/uploads/2026/12/I-sem-BLibISc-Dec-2026-Fee-n-TT-Noti.pdf?x92693",
+  "text_file": "n26.txt",
+  "split": "tune",
+  "deadlines": [
+   "2026-12-14",
+   "2026-12-15",
+   "2026-12-16"
+  ],
+  "programme": "Library Science",
+  "semester": "1",
+  "checked": true
+ },
+ {
+  "id": "n27",
+  "title": "Rescheduled Timetable- I Semester B.Ed. Degree (Credit & Semester - 2026 Admission Regular/ 2024 - 2025 Admissions Supplementary/ 2023 Admission First Mercy Chance/ 2022 Admission Second Mercy Chance/ 2021 Admission Final Mercy Chance-Two Year Course) Examination",
+  "url": "https://www.mgu.ac.in/uploads/2026/12/I-B.Ed_.pdf?x92693",
+  "text_file": "n27.txt",
+  "split": "tune",
+  "deadlines": [
+   "2026-12-30"
+  ],
+  "programme": "OTHER",
+  "semester": "1",
+  "checked": true
+ },
+ {
+  "id": "n28",
+  "title": "III & IV SEMESTERS CBCSS B.A./B.COM (2014, 2015, 2016 ADMISSIONS MERCY CHANCE) PRIVATE REGISTRATION EXAMINATIONS, SEPTEMBER 2026- Center Notification.",
+  "url": "https://www.mgu.ac.in/uploads/2026/11/S3-S4-UG-PVT-14-16-ADMSN-MERCY-SEP-26-CENTRE-NOT.pdf?x92693",
+  "text_file": "n28.txt",
+  "split": "test",
+  "deadlines": [],
+  "programme": "OTHER",
+  "semester": "ALL",
+  "checked": true
+ },
+ {
+  "id": "n29",
+  "title": "VII Semester B.Arch (2023 Admission Regular, 2022, 2021, 2020,2019 Admissions Supplementary) Degree Examinations- Fees Cum Time Table Notification",
+  "url": "https://www.mgu.ac.in/uploads/2026/11/13589-EA_1-3-2019-EA_1-7th-1.pdf?x92693",
+  "text_file": "n29.txt",
+  "split": "test",
+  "deadlines": [
+   "2026-12-02",
+   "2026-12-03",
+   "2026-12-04"
+  ],
+  "programme": "OTHER",
+  "semester": "5",
+  "checked": true
+ },
+ {
+  "id": "n30",
+  "title": "IX Semester B.Arch (2022 Admission Regular, 2021,2020 &2019 Admission Supplementary) Degree Examinations -Fees cum Time Table Notification",
+  "url": "https://www.mgu.ac.in/uploads/2026/11/102939-EA_1-3-2022-EA_1-9th-1.pdf?x92693",
+  "text_file": "n30.txt",
+  "split": "test",
+  "deadlines": [
+   "2026-12-02",
+   "2026-12-03",
+   "2026-12-04"
+  ],
+  "programme": "OTHER",
+  "semester": "ALL",
+  "checked": true
+ },
+ {
+  "id": "n31",
+  "title": "I Semester B.Ed. Degree (Credit & Semester - 2026 Admission Regular/ 2024 - 2025 Admissions Supplementary/ 2023 Admission First Mercy Chance/ 2022 Admission Second Mercy Chance/ 2021 Admission Final Mercy Chance-Two Year Course) Examination has been postponed.",
+  "url": "https://www.mgu.ac.in/uploads/2026/11/i-bed-post.pdf?x92693",
+  "text_file": "n31.txt",
+  "split": "tune",
+  "deadlines": [],
+  "programme": "OTHER",
+  "semester": "1",
+  "checked": true
+ },
+ {
+  "id": "n32",
+  "title": "III Semester BA/B.Com CBCS 2024 Admission Improvement/ 2024, 2023, 2022, 2021 & 2020 Admissions Reappearance/2019 Admission First Mercy Chance / 2018 Admission Second Mercy Chance/ 2017 Admission Final Mercy Chance Private Registration) Under Graduate Examinations- November 2026-SUB CENTER NOTIFICATION.",
+  "url": "https://www.mgu.ac.in/uploads/2026/11/S3-UG-PVT-NOV-26-SUB-CENTRE-NOTIFICATION.pdf?x92693",
+  "text_file": "n32.txt",
+  "split": "tune",
+  "deadlines": [],
+  "programme": "OTHER",
+  "semester": "3",
+  "checked": true
+ },
+ {
+  "id": "n33",
+  "title": "III Semester MBA Degree ( 2023 Admissions Supplementary, 2022 Admissions First Mercy Chance, 2021 Admissions Second Mercy Chance & 2020 Admissions Final Mercy Chance) Examinations - Time Table Notification",
+  "url": "https://www.mgu.ac.in/uploads/2026/11/42372-EA_1-3-2019-EA_1-1.pdf?x92693",
+  "text_file": "n33.txt",
+  "split": "test",
+  "deadlines": [
+   "2026-12-01",
+   "2026-12-02",
+   "2026-12-03"
+  ],
+  "programme": "OTHER",
+  "semester": "3",
+  "checked": true
+ },
+ {
+  "id": "n34",
+  "title": "II Semester M.Ed (Special Education -Learning Disability) (2025 Admission Regular) Examinations - Time Table Notification",
+  "url": "https://www.mgu.ac.in/uploads/2026/11/49030-EA_1-1-2019-EA_1.pdf?x92693",
+  "text_file": "n34.txt",
+  "split": "test",
+  "deadlines": [
+   "2026-11-27",
+   "2026-11-28",
+   "2026-11-30"
+  ],
+  "programme": "OTHER",
+  "semester": "2",
+  "checked": true
+ },
+ {
+  "id": "n35",
+  "title": "VI SEMESTER B.TECH (OLD SCHEME -1997 to 2009 ADMISSIONS) SPECIAL MERCY CHANCE DEGREE EXAMINATIONS- TIME TABLE NOTIFICATION",
+  "url": "https://www.mgu.ac.in/uploads/2026/11/VI-Semester-B.Tech-Old-Scheme-1997-to-2009-Admission-Special-Mercy-Chance-Exams-Janu-2025.pdf?x92693",
+  "text_file": "n35.txt",
+  "split": "test",
+  "deadlines": [],
+  "programme": "OTHER",
+  "semester": "6",
+  "checked": true
+ },
+ {
+  "id": "n36",
+  "title": "I Semester MCA (2026 Admission Regular, 2023 - 2025 Admissions Supplementary, 2022 Admission First Mercy Chance, 2021 Admission Second Mercy Chance, 2020 Admission Final Mercy Chance) Degree Examinations- Fees cum Time Table Notification",
+  "url": "https://www.mgu.ac.in/uploads/2026/11/9327-EA_1-3-2019-EA_1-1.pdf?x92693",
+  "text_file": "n36.txt",
+  "split": "tune",
+  "deadlines": [
+   "2026-12-07",
+   "2026-12-08",
+   "2026-12-09"
+  ],
+  "programme": "MCA",
+  "semester": "1",
+  "checked": true
+ },
+ {
+  "id": "n37",
+  "title": "III Semester MBA Degree (2025 Admission Regular, 2024 Admission Supplementary) Examinations - Fees cum Time Table Notification",
+  "url": "https://www.mgu.ac.in/uploads/2026/11/42372-EA_1-3-2019-EA_1.pdf?x92693",
+  "text_file": "n37.txt",
+  "split": "tune",
+  "deadlines": [
+   "2026-12-01",
+   "2026-12-02",
+   "2026-12-03"
+  ],
+  "programme": "OTHER",
+  "semester": "3",
+  "checked": true
+ },
+ {
+  "id": "n38",
+  "title": "III & IV SEMESTERS CBCSS B.A./B.COM ( 2014, 2015, 2016 ADMISSIONS MERCY CHANCE) PRIVATE REGISTRATION EXAMINATIONS, SEPTEMBER 2026",
+  "url": "https://www.mgu.ac.in/uploads/2026/11/iii-and-iv-2014.pdf?x92693",
+  "text_file": "n38.txt",
+  "split": "test",
+  "deadlines": [],
+  "programme": "OTHER",
+  "semester": "ALL",
+  "checked": true
+ },
+ {
+  "id": "n39",
+  "title": "Center Notification- III Semester M.A./M.Sc./M.Com(PGCSS) degree examinations, November 2026 - Private Registration (2024, 2023, 2022, 2021 & 2020 Admissions Re-appearance/ 2019 Admission First Mercy Chance)",
+  "url": "https://www.mgu.ac.in/uploads/2026/11/S3-PG-PVT-NOV26-CENTRE-NOTIFICATION.pdf?x92693",
+  "text_file": "n39.txt",
+  "split": "test",
+  "deadlines": [],
+  "programme": "OTHER",
+  "semester": "3",
+  "checked": true
+ },
+ {
+  "id": "n40",
+  "title": "III Semester Three year Unitary LLB 2025 Admission Regular / 2021 - 2024 Admissions Supplementary, 2020 Admission First Mercy Chance, 2019 Admission Second Mercy Chance 2018 Admission Final Mercy Chance Examinations of Affiliated colleges- Fee Notification",
+  "url": "https://www.mgu.ac.in/uploads/2026/11/9558-EA_1-3-2019-EA_1.pdf?x92693",
+  "text_file": "n40.txt",
+  "split": "test",
+  "deadlines": [
+   "2026-12-01",
+   "2026-12-02",
+   "2026-12-03"
+  ],
+  "programme": "OTHER",
+  "semester": "3",
+  "checked": true
+ },
+ {
+  "id": "n41",
+  "title": "FEE DATE EXTENSION- I Semester M.A./M.Sc./M.Com/MSW/ MAJMC /MTTM /MHM(PGCSS) (2026 Admission Regular/ 2025 Admission Improvement/ 2025, 2024, 2023, 2022 & 2021 Admissions Re-appearance/2020 Admission First Mercy Chance/ 2019 Admission Second Mercy Chance ) , I Semester M.Lib.I.Sc (2026 Admission Regular/2025 Admission Improvement/ 2025, 2024, 2023, 2022 & 2021 Admissions Re-appearance/ 2020 Admission First Mercy Chance) & I Semester MFA (2026 Admission Regular/ 2025 Admission Improvement/ 2025, 2024, 2023, 2022 & 2021 Admissions Re-appearance/2020 Admission First Mercy Chance/ 2019 Admission Second Mercy Chance ) degree examinations, December 2026",
+  "url": "https://www.mgu.ac.in/uploads/2026/11/pg-i-fee.pdf?x92693",
+  "text_file": "n41.txt",
+  "split": "tune",
+  "deadlines": [
+   "2026-12-03",
+   "2026-12-05",
+   "2026-12-07"
+  ],
+  "programme": "OTHER",
+  "semester": "1",
+  "checked": true
+ },
+ {
+  "id": "n42",
+  "title": "INCLUSION- III Semester M.A/M.Sc./M.Com PRIVATE REGISTRATION (2024, 2023, 2022, 2021 & 2020 Admissions Re-appearance / 2019 Admission First Mercy Chance ) Degree Examinations, November 2026",
+  "url": "https://www.mgu.ac.in/uploads/2026/11/iii-pg-inclusion-_.pdf?x92693",
+  "text_file": "n42.txt",
+  "split": "tune",
+  "deadlines": [
+   "2026-12-02"
+  ],
+  "programme": "OTHER",
+  "semester": "3",
+  "checked": true
+ },
+ {
+  "id": "n43",
+  "title": "INCLUSION- III Semester M.A./MSW/ MAJMC /MTTM /MHM(PGCSS) (2025 Admission Regular/ 2024, 2023, 2022, 2021 & 2020 Admissions Re-appearance/ 2019 Admission First Mercy Chance), III Semester M.Lib.I.Sc (2025 Admission Regular /2024, 2023, 2022, 2021, 2020 Admissions Re- appearance) & III Semester MFA(2025 Admission Regular/ 2024, 2023, 2022, 2021& 2020 Admissions Re- appearance/ 2019 Admission First Mercy Chance) degree examinations, November 2026.",
+  "url": "https://www.mgu.ac.in/uploads/2026/11/KATHAKALI.pdf?x92693",
+  "text_file": "n43.txt",
+  "split": "test",
+  "deadlines": [],
+  "programme": "OTHER",
+  "semester": "3",
+  "checked": true
+ },
+ {
+  "id": "n44",
+  "title": "III Semester Five Year Integrated BA LLB (Hons) programme 2025 Admission Regular & 2019-2024 Admissions Supplementary, 2018 Admissions First Mercy Chance, Five Year Integrated Double Degree BA LLB (Honours) programme 2017 Admission Second Mercy Chance, 2016 Admission Final Mercy Chance/ Five Year Integrated BBA LLB (Hons) programme 2025 Admission Regular, 2019 - 2024 Admissions Supplementary, 2018 Admissions First Mercy Chance, Five Year Integrated Double Degree BBA LLB (Honours) programme 2017 Admissions Second Mercy Chance, 2016 Admission Final Mercy Chance/ Five Year Integrated B.Com LLB (Hons) programme 2025 Admission Regular, 2019 - 2024 Admissions Supplementary, 2018 Admissions First Mercy Chance, Five Year Integrated Double Degree B.Com LLB (Honours) programme 2017 Admission Second Mercy Chance, 2016 Admission Final Mercy Chance- Fee Notification",
+  "url": "https://www.mgu.ac.in/uploads/2026/11/4853-EA_1-3-2019-EA_1-3rd-sem-fee-ntfn.pdf?x92693",
+  "text_file": "n44.txt",
+  "split": "test",
+  "deadlines": [
+   "2026-11-26",
+   "2026-11-27",
+   "2026-11-28"
+  ],
+  "programme": "OTHER",
+  "semester": "3",
+  "checked": true
+ },
+ {
+  "id": "n45",
+  "title": "Fee Notification - I Semester MGU - UGP (Honours) / MGU - BBA (Honours) / MGU - BCA (Honours) /MGU - BVoc (Honours) 2026 Admission Regular / 2025 Admission Improvement/ Reappearance & I Semester MGU - UGP (Honours) / MGU - BBA (Honours) / MGU -BCA (Honours) 2024 Admission Reappearance Examinations, December 2026",
+  "url": "https://www.mgu.ac.in/uploads/2026/11/I-semester-MGU-UGP-BBA-BCA-BVoc-Hons-Dec-2026-Fee-Not.pdf?x92693",
+  "text_file": "n45.txt",
+  "split": "test",
+  "deadlines": [
+   "2026-11-23",
+   "2026-11-26",
+   "2026-11-30",
+   "2026-12-01"
+  ],
+  "programme": "OTHER",
+  "semester": "1",
+  "checked": true
+ },
+ {
+  "id": "n46",
+  "title": "Fee cum TimeTable Notification - I Semester BPES (Four Year Integrated Programme - 2019 to 2023 Admissions Reappearance/ 2018, 2017 & 2016 Admission Mercy Chance) Degree Examinations, November 2026",
+  "url": "https://www.mgu.ac.in/uploads/2026/11/I-sem-BPES-Nov-2026-Fee-cum-TT-Notifi.pdf?x92693",
+  "text_file": "n46.txt",
+  "split": "tune",
+  "deadlines": [
+   "2026-11-23",
+   "2026-11-24",
+   "2026-11-25"
+  ],
+  "programme": "OTHER",
+  "semester": "1",
+  "checked": true
+ },
+ {
+  "id": "n47",
+  "title": "Fee Notification - I Semester IMCA (2026 Admission Regular/ 2025, 2024, 2023, 2022. 2021 & 2020 Admissions supplementary/ 2019 & 2018 Admissions First Mercy Chance/ 2017 Admission Second Mercy Chance) & I Semester DDMCA (2016 Admission Final Mercy Chance) Degree Examinations, November 2026",
+  "url": "https://www.mgu.ac.in/uploads/2026/11/I-sem-IMCA-Nov-2026-Fee-Noti.pdf?x92693",
+  "text_file": "n47.txt",
+  "split": "tune",
+  "deadlines": [
+   "2026-11-20",
+   "2026-11-23",
+   "2026-11-24"
+  ],
+  "programme": "OTHER",
+  "semester": "1",
+  "checked": true
+ },
+ {
+  "id": "n48",
+  "title": "III Semester M.A./M.Sc./M.Com/MSW/ MAJMC/MTTM/MHM(PGCSS) (2025 Admission Regular/ 2024, 2023, 2022, 2021& 2020 Admissions Re-appearance/ 2019 Admission First Mercy Chance) , III Semester M.Lib.I.Sc (2025 Admission Regular / 2024, 2023,2022,2021,2020 Admissions Re-appearance) & III Semester MFA (2025 Admission Regular/ 2024, 2023, 2022, 2021& 2020 Admissions Re-appearance/ 2019 Admission First Mercy Chance), November 2026 Examinations have been postponed and rescheduled.",
+  "url": "https://www.mgu.ac.in/uploads/2026/11/III-PG-RESCHEDULED-.pdf?x92693",
+  "text_file": "n48.txt",
+  "split": "test",
+  "deadlines": [],
+  "programme": "OTHER",
+  "semester": "3",
+  "checked": true
+ },
+ {
+  "id": "n49",
+  "title": "III SEMESTER M.A./M.SC./M.COM (PGCSS) PRIVATE REGISTRATION (2024 , 2023, 2022, 2021& 2020 ADMISSIONS RE APPEARANCE/ 2019 ADMISSION FIRST MERCY CHANCE ) DEGREE EXAMINATIONS, NOVEMBER 2026",
+  "url": "https://www.mgu.ac.in/uploads/2026/11/III-PG-PRIVATE.pdf?x92693",
+  "text_file": "n49.txt",
+  "split": "test",
+  "deadlines": [],
+  "programme": "OTHER",
+  "semester": "3",
+  "checked": true
+ },
+ {
+  "id": "n50",
+  "title": "IV Semester M.Arch degree examinations (2024 admission regular) - Fee Date Extension Notification",
+  "url": "https://www.mgu.ac.in/uploads/2026/11/48870-EA_1-3-2021-EA_1-2.pdf?x92693",
+  "text_file": "n50.txt",
+  "split": "test",
+  "deadlines": [
+   "2026-12-01",
+   "2026-12-02",
+   "2026-12-03"
+  ],
+  "programme": "OTHER",
+  "semester": "4",
+  "checked": true
+ },
+ {
+  "id": "n51",
+  "title": "V Semester BA/B.Com (CBCS 2024 Admission Regular/ 2023, 2022, 2021, & 2020 Admissions Reappearance /2019 Admission First Mercy Chance / 2018 Admission Second Mercy Chance/2017 Admission Final Mercy Chance Private Registration) Under Graduate Examinations-October 2026",
+  "url": "https://www.mgu.ac.in/uploads/2026/11/S5-UG-PVT-OCT2026-SUB-CENTRE-NOTIFICATION.pdf?x92693",
+  "text_file": "n51.txt",
+  "split": "tune",
+  "deadlines": [],
+  "programme": "OTHER",
+  "semester": "5",
+  "checked": true
+ },
+ {
+  "id": "n52",
+  "title": "I Semester M.Ed. (2026 Admission Regular, 2023- 2025 Admissions Supplementary, 2022 Admission First Mercy Chance, 2021 Admission Second Mercy Chance & 2020 Admission Final Mercy Chance) - Fees Cum Time Table Notification",
+  "url": "https://www.mgu.ac.in/uploads/2026/11/EA_I-2-254-_M.Ed_2_Year_Course-2-1.pdf?x92693",
+  "text_file": "n52.txt",
+  "split": "tune",
+  "deadlines": [
+   "2026-11-18",
+   "2026-11-19",
+   "2026-11-20"
+  ],
+  "programme": "OTHER",
+  "semester": "1",
+  "checked": true
+ },
+ {
+  "id": "n53",
+  "title": "Fee Notification - I Semester B.Voc Degree (2024, 2023, 2022, 2021 & 2020 Admissions Reappearance/ 2019 Admission First Mercy Chance/ 2018 Admission second Mercy Chance) Examinations, November 2026",
+  "url": "https://www.mgu.ac.in/uploads/2026/11/I-sem-BVoc-Nov-2026-fee-Notif.pdf?x92693",
+  "text_file": "n53.txt",
+  "split": "test",
+  "deadlines": [
+   "2026-11-18",
+   "2026-11-19",
+   "2026-11-19",
+   "2026-11-20",
+   "2026-11-21",
+   "2026-11-21",
+   "2026-11-23",
+   "2026-11-24",
+   "2026-11-24"
+  ],
+  "programme": "OTHER",
+  "semester": "1",
+  "checked": true
+ },
+ {
+  "id": "n54",
+  "title": "Fee cum TimeTable Notification - V Semester BPES (Four Year Integrated Programme - 2019 to 2023 Admissions Reappearance/ 2018, 2017 & 2016 Admissions Mercy Chance ) Degree Examinations, November 2026",
+  "url": "https://www.mgu.ac.in/uploads/2026/11/V-semester-BPES-Nov-2026-Fee-cum-TT-1.pdf?x92693",
+  "text_file": "n54.txt",
+  "split": "test",
+  "deadlines": [
+   "2026-11-19",
+   "2026-11-20",
+   "2026-11-23"
+  ],
+  "programme": "OTHER",
+  "semester": "5",
+  "checked": true
+ },
+ {
+  "id": "n55",
+  "title": "Fee Notification - VI semester CBCSS (2016, 2015 & 2014 Admissions Final Mercy Chance/ 2013 Admission Last & Final Special Mercy Chance) & VI semester CBCSS B.Sc. Cyber Forensic (2018 Admission First Mercy Chance/ 2017 Admission Second Mercy Chance/ 2016, 2015 & 2014 Admissions Final Mercy Chance) Undergraduate Examinations, November 2026",
+  "url": "https://www.mgu.ac.in/uploads/2026/11/VI-sem-CBCSS-2013-to-2016-Adm-Fee-Noti.pdf?x92693",
+  "text_file": "n55.txt",
+  "split": "test",
+  "deadlines": [
+   "2026-12-02",
+   "2026-12-03",
+   "2026-12-04"
+  ],
+  "programme": "OTHER",
+  "semester": "6",
+  "checked": true
+ },
+ {
+  "id": "n56",
+  "title": "Fee Notification - IX Semester IMCA (2022 Admission Regular/ 2021 & 2020 Admission Supplementary/ 2019 Admission First Mercy Chance/ 2018 Admission Second Mercy Chance/ 2017 Admission Final Mercy Chance) Degree Examinations, November 2026",
+  "url": "https://www.mgu.ac.in/uploads/2026/11/IX-sem-IMCA-2022-Adm-Fee-Notification.pdf?x92693",
+  "text_file": "n56.txt",
+  "split": "tune",
+  "deadlines": [
+   "2026-11-20",
+   "2026-11-23",
+   "2026-11-24"
+  ],
+  "programme": "OTHER",
+  "semester": "ALL",
+  "checked": true
+ },
+ {
+  "id": "n57",
+  "title": "Fee Notification - I Semester CBCS (2023, 2022, 2021 & 2020 Admissions Reappearance /2019 Admission First Mercy Chance/ 2018 Admission Second Mercy Chance/ 2017 Admission Final Mercy Chance ) & I Semester CBCS B.Sc. Cyber Forensic (2023, 2022, 2021 & 2020 Admissions Reappearance/ 2019 Admission First Mercy Chance) Undergraduate Examinations, November 2026",
+  "url": "https://www.mgu.ac.in/uploads/2026/11/I-semester-CBCS-2017-to-2023-Adm-Fee-Noti-.pdf?x92693",
+  "text_file": "n57.txt",
+  "split": "tune",
+  "deadlines": [
+   "2026-11-25",
+   "2026-11-26",
+   "2026-11-27"
+  ],
+  "programme": "OTHER",
+  "semester": "1",
+  "checked": true
+ },
+ {
+  "id": "n58",
+  "title": "Last and Final Special Mercy Chance Examination for Three Year LLB (Prior to 1993 Admission)/1993-1997 Admission Annual Scheme- Inclusion Notification",
+  "url": "https://www.mgu.ac.in/uploads/2026/11/EA1-100100-1-MGU-1.pdf?x92693",
+  "text_file": "n58.txt",
+  "split": "test",
+  "deadlines": [],
+  "programme": "OTHER",
+  "semester": "ALL",
+  "checked": true
+ },
+ {
+  "id": "n59",
+  "title": "The Month and Year for the I Semester B.A/B.Com Private Registration Programmes (CBCS- 2024, 2023, 2022, 2021, 2020 Admissions Reappearance / 2019 Admission First Mercy Chance/ 2018 Admission Second Mercy Chance/ 2017 Admission Final mercy chance) Examinations, have been corrected to \"November 2026\"instead of \"January 2027\" .",
+  "url": "https://www.mgu.ac.in/uploads/2026/11/NOVEM-2026.pdf?x92693",
+  "text_file": "n59.txt",
+  "split": "test",
+  "deadlines": [],
+  "programme": "OTHER",
+  "semester": "1",
+  "checked": true
+ },
+ {
+  "id": "n60",
+  "title": "I Semester MA (HRM) - 2026 Admission Regular, 2025 Admission Improvement, 2022-2025 Admissions Supplementary, 2021 Admission First Mercy Chance , MHRM - 2020 Admission Second Mercy Chance, 2019 Admission Final Mercy Chance Examinations- Fees cum Time Table Notification",
+  "url": "https://www.mgu.ac.in/uploads/2026/11/12302-EA_1-3-2019-EA_1.pdf?x92693",
+  "text_file": "n60.txt",
+  "split": "test",
+  "deadlines": [
+   "2026-11-16",
+   "2026-11-17",
+   "2026-11-18"
+  ],
+  "programme": "OTHER",
+  "semester": "1",
+  "checked": true
+ }
 ]

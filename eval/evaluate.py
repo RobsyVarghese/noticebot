@@ -24,6 +24,7 @@ def score(labels, llm):
     rows = []
     for item in labels:
         text = (DATA / item["text_file"]).read_text(encoding="utf-8")
+        time.sleep(4)  # stay under the free request limit
         t0 = time.time()
         pred = ai.process_notice(llm, item["title"], text)
         rows.append({
@@ -45,7 +46,7 @@ if __name__ == "__main__":
     ap.add_argument("--split", default="test", choices=["tune", "test"])
     args = ap.parse_args()
     labels = [l for l in json.loads((DATA / "labels.json").read_text(encoding="utf-8"))
-              if l.get("split") == args.split]
+             if l.get("split") == args.split and l.get("checked", True)]
     result = score(labels, ai.Gemini())
     Path(__file__).with_name("results.json").write_text(json.dumps(result, ensure_ascii=False, indent=2),
                                                          encoding="utf-8")
