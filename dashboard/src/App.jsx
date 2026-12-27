@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { api } from "./api.js";
 
 function Login({ onDone }) {
@@ -67,6 +67,10 @@ function Upload({ onDone }) {
 
 function Notices({ notices, reload }) {
   const [editing, setEditing] = useState(null);
+  const editorRef = useRef(null);
+  useEffect(() => {
+    if (editing && editorRef.current) editorRef.current.scrollIntoView({ behavior: "smooth" });
+  }, [editing && editing.notice_id]);
   const save = async () => {
     await api.correct(editing.notice_id, {
       title: editing.title, summary_en: editing.summary_en, summary_ml: editing.summary_ml,
@@ -96,7 +100,7 @@ function Notices({ notices, reload }) {
         </tbody>
       </table>
       {editing && (
-        <div className="editor">
+        <div className="editor" ref={editorRef}>
           <h3>Correct notice #{editing.notice_id}</h3>
           {["title", "summary_en", "summary_ml", "programme", "semester"].map((f) => (
             <label key={f}>{f}
