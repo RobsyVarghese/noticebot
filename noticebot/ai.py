@@ -3,6 +3,7 @@
 `Gemini` is the real client; tests pass any callable `prompt -> str` instead."""
 import json
 import re
+import time
 from datetime import date, datetime
 
 import requests
@@ -42,13 +43,21 @@ class Gemini:
 
     def __call__(self, prompt):
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{self.model}:generateContent"
-        resp = requests.post(
-            url, headers={"x-goog-api-key": self.api_key},
-            json={"contents": [{"parts": [{"text": prompt}]}],
-                  "generationConfig": {"responseMimeType": "application/json", "temperature": 0.1}},
-            timeout=60)
+        gen = {"responseMimeType": "application/json", "temperature": 0.1,
+               "thinkingConfig": {"thinkingLevel": "low"}}   # low = much faster answers
+        body = {"contents": [{"parts": [{"text": prompt}]}], "generationConfig": gen}
+        for attempt in range(4):
+            resp = requests.post(url, headers={"x-goog-api-key": self.api_key},
+                                 json=body, timeout=90)
+            # 429/5xx are usually temporary overload: wait a little and try again
+            if resp.status_code in (429, 500, 502, 503, 504) and attempt < 3:
+                time.sleep(3 * (attempt + 1))
+                continue
+            break
         resp.raise_for_status()
-        return resp.json()["candidates"][0]["content"]["parts"][0]["text"]
+        parts = resp.json()["candidates"][0]["content"]["parts"]
+        # newer models may return extra "thought" parts; keep only the answer text
+        return "".join(p["text"] for p in parts if p.get("text") and not p.get("thought"))
 
 
 def parse_json(raw):

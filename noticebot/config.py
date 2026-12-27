@@ -41,6 +41,9 @@ PROGRAMMES = [
     "BCom",
     "BA English",
     "MSc Computer Science",
+    "Microbiology",
+    "MCA",
+    "Library Science",
 ]
 SEMESTERS = ["1", "2", "3", "4", "5", "6"]
 
