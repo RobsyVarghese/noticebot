@@ -1,11 +1,22 @@
 """Telegram bot (python-telegram-bot v20+). Receives commands; outbound broadcasts use telegram_api."""
 import asyncio
+import logging
 
-from telegram import InlineKeyboardButton, InlineKeyboardMarkup, Update
+from telegram import BotCommand, InlineKeyboardButton, InlineKeyboardMarkup, Update
 from telegram.ext import (Application, CallbackQueryHandler, CommandHandler,
                           ContextTypes, MessageHandler, filters)
 
 from . import bot_logic, config
+
+log = logging.getLogger(__name__)
+
+COMMANDS = [
+    BotCommand("menu", "Show the main menu"),
+    BotCommand("deadlines", "My upcoming deadlines"),
+    BotCommand("search", "Search notices, e.g. /search exam"),
+    BotCommand("start", "Register or change programme"),
+    BotCommand("stop", "Unsubscribe and delete my details"),
+]
 
 
 def _markup(pairs, per_row=1):
@@ -15,26 +26,71 @@ def _markup(pairs, per_row=1):
 
 def build_application(repo, llm):
     async def start(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
-        await update.message.reply_text(bot_logic.WELCOME,
-                                        reply_markup=_markup(bot_logic.programme_keyboard()))
+        if repo.get_student(update.effective_chat.id):
+            await update.message.reply_text("Welcome back! " + bot_logic.MENU_TEXT,
+                                            reply_markup=_markup(bot_logic.main_menu_keyboard()))
+        else:
+            await update.message.reply_text(bot_logic.WELCOME,
+                                            reply_markup=_markup(bot_logic.programme_keyboard()))
+
+    async def menu(update, ctx):
+        if repo.get_student(update.effective_chat.id):
+            await update.message.reply_text(bot_logic.MENU_TEXT,
+                                            reply_markup=_markup(bot_logic.main_menu_keyboard()))
+        else:
+            await start(update, ctx)
 
     async def choose(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
         q = update.callback_query
         await q.answer()
-        if q.data.startswith("prog:"):
-            idx = q.data.split(":")[1]
+        data, chat_id = q.data, q.message.chat_id
+        registered = repo.get_student(chat_id) is not None
+
+        if data.startswith("prog:"):
             await q.edit_message_text("Now choose your semester.",
-                                      reply_markup=_markup(bot_logic.semester_keyboard(idx), per_row=3))
-        elif q.data.startswith("sem:"):
-            text = bot_logic.register_from_callback(repo, q.message.chat_id, q.data)
-            await q.edit_message_text(text)
+                                      reply_markup=_markup(bot_logic.semester_keyboard(data.split(":")[1]), per_row=2))
+        elif data.startswith("sem:"):
+            text = bot_logic.register_from_callback(repo, chat_id, data)
+            await q.edit_message_text(text + "\n\n" + bot_logic.MENU_TEXT,
+                                      reply_markup=_markup(bot_logic.main_menu_keyboard()))
+        elif data == "menu:change":
+            await q.edit_message_text("Choose your programme.",
+                                      reply_markup=_markup(bot_logic.programme_keyboard(with_back=registered)))
+        elif data == "menu:home":
+            if registered:
+                await q.edit_message_text(bot_logic.MENU_TEXT,
+                                          reply_markup=_markup(bot_logic.main_menu_keyboard()))
+            else:
+                await q.edit_message_text(bot_logic.WELCOME,
+                                          reply_markup=_markup(bot_logic.programme_keyboard()))
+        elif data == "home:new":       # from a result message: keep the result, send a fresh menu
+            await q.message.reply_text(bot_logic.MENU_TEXT,
+                                       reply_markup=_markup(bot_logic.main_menu_keyboard()))
+        elif data == "menu:deadlines":
+            await q.message.reply_text(bot_logic.deadlines_text(repo, chat_id),
+                                       reply_markup=_markup(bot_logic.back_keyboard()))
+        elif data == "menu:latest":
+            await q.message.reply_text(bot_logic.latest_text(repo, chat_id),
+                                       reply_markup=_markup(bot_logic.back_keyboard()))
+        elif data == "menu:search":
+            await q.message.reply_text("Type /search and some words, for example:\n/search exam timetable",
+                                       reply_markup=_markup(bot_logic.back_keyboard()))
+        elif data == "menu:ask":
+            await q.edit_message_text("Tap a question, or just type your own question:",
+                                      reply_markup=_markup(bot_logic.questions_keyboard()))
+        elif data.startswith("ask:"):
+            question = bot_logic.EXAMPLE_QUESTIONS[int(data.split(":")[1])]
+            text = await asyncio.to_thread(bot_logic.question_text, repo, llm, question)
+            await q.message.reply_text(f"{question}\n\n{text}",
+                                       reply_markup=_markup(bot_logic.after_answer_keyboard()))
 
     async def deadlines(update, ctx):
-        await update.message.reply_text(bot_logic.deadlines_text(repo, update.effective_chat.id))
+        await update.message.reply_text(bot_logic.deadlines_text(repo, update.effective_chat.id),
+                                        reply_markup=_markup(bot_logic.back_keyboard()))
 
     async def search(update, ctx):
         text = await asyncio.to_thread(bot_logic.search_text, repo, " ".join(ctx.args))
-        await update.message.reply_text(text)
+        await update.message.reply_text(text, reply_markup=_markup(bot_logic.back_keyboard()))
 
     async def stop(update, ctx):
         repo.delete_student(update.effective_chat.id)
@@ -42,10 +98,17 @@ def build_application(repo, llm):
 
     async def question(update, ctx):
         text = await asyncio.to_thread(bot_logic.question_text, repo, llm, update.message.text)
-        await update.message.reply_text(text)
+        await update.message.reply_text(text, reply_markup=_markup(bot_logic.after_answer_keyboard()))
 
-    app = Application.builder().token(config.TELEGRAM_BOT_TOKEN).build()
+    async def post_init(application):
+        try:                           # the blue "Menu" button next to the message box
+            await application.bot.set_my_commands(COMMANDS)
+        except Exception:
+            log.warning("could not set the command menu (will retry on next start)")
+
+    app = Application.builder().token(config.TELEGRAM_BOT_TOKEN).post_init(post_init).build()
     app.add_handler(CommandHandler("start", start))
+    app.add_handler(CommandHandler("menu", menu))
     app.add_handler(CommandHandler("deadlines", deadlines))
     app.add_handler(CommandHandler("search", search))
     app.add_handler(CommandHandler("stop", stop))

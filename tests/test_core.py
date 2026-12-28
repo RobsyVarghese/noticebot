@@ -171,3 +171,24 @@ def test_api_requires_login_and_full_flow(repo, llm, send):
     c.post(f"/api/notices/{nid}/withdraw")
     assert c.get(f"/api/notices/{nid}").get_json()["status"] == "withdrawn"
     assert c.post("/api/notices", json={"title": "", "text": ""}).status_code == 400
+
+
+def test_menu_has_back_buttons_and_example_questions(repo):
+    assert any(d == "menu:home" for _, d in bot_logic.programme_keyboard(with_back=True))
+    assert not any(d == "menu:home" for _, d in bot_logic.programme_keyboard())
+    assert any(d == "menu:change" for _, d in bot_logic.semester_keyboard("0"))   # back to programmes
+    assert len(bot_logic.EXAMPLE_QUESTIONS) >= 4
+    assert len(bot_logic.questions_keyboard()) == len(bot_logic.EXAMPLE_QUESTIONS) + 1
+    assert all(len(d) < 64 for _, d in bot_logic.main_menu_keyboard() + bot_logic.questions_keyboard())
+
+
+def test_latest_notices_filtered_by_student(repo):
+    assert "register" in bot_logic.latest_text(repo, 9).lower()
+    bot_logic.register_from_callback(repo, 9, "sem:0:3")          # first configured programme, sem 3
+    prog = repo.get_student(9)["programme"]
+    a, _ = repo.upsert_notice("s", "For me", "ua", "ha")
+    b, _ = repo.upsert_notice("s", "Not for me", "ub", "hb")
+    repo.set_ai_result(a, "Mine", "", prog, "ALL", [])
+    repo.set_ai_result(b, "Other", "", "OTHER", "ALL", [])
+    text = bot_logic.latest_text(repo, 9)
+    assert "For me" in text and "Not for me" not in text

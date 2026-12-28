@@ -49,12 +49,61 @@ def question_text(repo, llm, question):
     return reply
 
 
-def programme_keyboard():
-    return [(p, f"prog:{i}") for i, p in enumerate(config.PROGRAMMES)]
+MENU_TEXT = "What would you like to do?"
+
+EXAMPLE_QUESTIONS = [
+    "When is the last date to pay the exam fee?",
+    "Is there any exam timetable notice?",
+    "What is the last date for exam registration?",
+    "Are there any results or revaluation notices?",
+    "Is there any scholarship notice?",
+]
+
+
+def main_menu_keyboard():
+    return [("\U0001F4C5 My deadlines", "menu:deadlines"),
+            ("\U0001F195 Latest notices", "menu:latest"),
+            ("\U0001F50D Search notices", "menu:search"),
+            ("\u2753 Ask a question", "menu:ask"),
+            ("\u2699\ufe0f Change programme / semester", "menu:change")]
+
+
+def questions_keyboard():
+    rows = [(q, f"ask:{i}") for i, q in enumerate(EXAMPLE_QUESTIONS)]
+    return rows + [("\u2B05 Back to menu", "menu:home")]
+
+
+def after_answer_keyboard():
+    return [("\u2753 More questions", "menu:ask"), ("\u2B05 Back to menu", "home:new")]
+
+
+def back_keyboard():
+    return [("\u2B05 Back to menu", "home:new")]
+
+
+def programme_keyboard(with_back=False):
+    rows = [(p, f"prog:{i}") for i, p in enumerate(config.PROGRAMMES)]
+    return rows + ([("\u2B05 Back to menu", "menu:home")] if with_back else [])
 
 
 def semester_keyboard(prog_index):
-    return [(f"Semester {s}", f"sem:{prog_index}:{s}") for s in config.SEMESTERS]
+    rows = [(f"Semester {s}", f"sem:{prog_index}:{s}") for s in config.SEMESTERS]
+    return rows + [("\u2B05 Back to programmes", "menu:change")]
+
+
+def latest_text(repo, chat_id, limit=5):
+    """The newest active notices that apply to this student, one short block each."""
+    s = repo.get_student(chat_id)
+    if not s:
+        return "Please register first with /start."
+    mine = [n for n in repo.list_notices(limit=60, include_withdrawn=False)
+            if n["status"] == "active"
+            and n["programme"] in ("ALL", s["programme"])
+            and str(n["semester"]) in ("ALL", str(s["semester"]))][:limit]
+    if not mine:
+        return "No notices for you yet. I will message you when one arrives."
+    return "Latest notices for you:\n\n" + "\n\n".join(
+        f"\U0001F4C4 {n['title']}\n{(n['summary_en'] or '')[:160]}" for n in mine)
 
 
 def register_from_callback(repo, chat_id, data):
