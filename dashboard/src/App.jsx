@@ -23,12 +23,14 @@ function Login({ onDone }) {
 function Stats({ stats }) {
   if (!stats) return null;
   const n = stats.notices || {};
+  const fb = stats.feedback || { up: 0, down: 0, total: 0, helpful_pct: 0 };
   return (
     <div className="row">
       <div className="card stat"><b>{n.active || 0}</b>active notices</div>
       <div className="card stat"><b>{stats.students}</b>students</div>
       <div className="card stat"><b>{stats.deliveries_sent}</b>delivered</div>
       <div className="card stat"><b>{stats.deliveries_failed}</b>failed</div>
+      <div className="card stat"><b>{fb.total ? fb.helpful_pct + "%" : "-"}</b>found helpful ({fb.up} 👍 {fb.down} 👎)</div>
     </div>
   );
 }
@@ -101,7 +103,7 @@ function Notices({ notices, reload }) {
       </table>
       {editing && (
         <div className="editor" ref={editorRef}>
-          <h3>Correct notice #{editing.notice_id}</h3>
+          <h3>Correct notice number {editing.notice_id}</h3>
           {["title", "summary_en", "summary_ml", "programme", "semester"].map((f) => (
             <label key={f}>{f}
               <textarea rows={f.startsWith("summary") ? 3 : 1} value={editing[f] || ""}

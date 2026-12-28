@@ -1,5 +1,5 @@
 """Telegram command logic, independent of the telegram library so it is unit-testable."""
-from datetime import date
+from datetime import date, datetime, timedelta, timezone
 
 from . import ai, config
 
@@ -8,9 +8,9 @@ WELCOME = ("Welcome to NoticeBot! I send you college notices that apply to you, 
            "First choose your programme.")
 
 
-def _when(due_iso):
+def when_text(due_iso, today=None):
     d = date.fromisoformat(due_iso)
-    n = (d - date.today()).days
+    n = (d - (today or date.today())).days
     label = "today" if n == 0 else "tomorrow" if n == 1 else f"in {n} days"
     return f"{d.day} {d.strftime('%b %Y')} ({label})"
 
@@ -22,9 +22,47 @@ def deadlines_text(repo, chat_id):
     rows = repo.upcoming_deadlines(s["programme"], s["semester"])
     if not rows:
         return "No upcoming deadlines for you right now."
-    blocks = [f"\U0001F4C5 {_when(r['due_date'])}\n{r['description']}\nNotice: {r['title']}"
+    blocks = [f"\U0001F4C5 {when_text(r['due_date'])}\n{r['description']}\nNotice: {r['title']}"
               for r in rows[:15]]
     return "Upcoming deadlines (soonest first):\n\n" + "\n\n".join(blocks)
+
+
+def digest_text(repo, student, today=None, days=7):
+    """Morning digest for one student, or None when no deadline falls in the next `days` days."""
+    today = today or date.today()
+    last = (today + timedelta(days=days)).isoformat()
+    rows = [r for r in repo.upcoming_deadlines(student["programme"], student["semester"], today=today)
+            if r["due_date"] <= last]
+    if not rows:
+        return None
+    blocks = [f"\U0001F4C5 {when_text(r['due_date'], today)}\n{r['description']}\nNotice: {r['title']}"
+              for r in rows[:10]]
+    return f"Good morning! Deadlines in the next {days} days:\n\n" + "\n\n".join(blocks)
+
+
+def _ics_text(t):
+    return (str(t).replace("\\", "\\\\").replace(";", "\\;").replace(",", "\\,")
+            .replace("\r", "").replace("\n", "\\n"))
+
+
+def _fold(line, width=60):
+    """iCalendar lines should be short; continuation lines start with a space."""
+    return "\r\n ".join(line[i:i + width] for i in range(0, len(line), width)) or line
+
+
+def deadline_ics(d):
+    """A calendar file (all-day event with a 1-day-before alert) for one deadline row."""
+    due = date.fromisoformat(d["due_date"])
+    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//NoticeBot//EN", "CALSCALE:GREGORIAN",
+             "BEGIN:VEVENT", f"UID:noticebot-deadline-{d['deadline_id']}@noticebot",
+             f"DTSTAMP:{stamp}",
+             f"DTSTART;VALUE=DATE:{due:%Y%m%d}", f"DTEND;VALUE=DATE:{due + timedelta(days=1):%Y%m%d}",
+             f"SUMMARY:{_ics_text(d['description'])}",
+             f"DESCRIPTION:{_ics_text('Notice: ' + (d.get('title') or ''))}",
+             "BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:Deadline tomorrow", "TRIGGER:-P1D", "END:VALARM",
+             "END:VEVENT", "END:VCALENDAR"]
+    return "\r\n".join(_fold(l) for l in lines) + "\r\n"
 
 
 def search_text(repo, query):
@@ -65,7 +103,16 @@ def main_menu_keyboard():
             ("\U0001F195 Latest notices", "menu:latest"),
             ("\U0001F50D Search notices", "menu:search"),
             ("\u2753 Ask a question", "menu:ask"),
+            ("\U0001F310 Language", "menu:lang"),
             ("\u2699\ufe0f Change programme / semester", "menu:change")]
+
+
+LANGUAGES = {"en": "English only", "ml": "\u0d2e\u0d32\u0d2f\u0d3e\u0d33\u0d02 only",
+             "both": "English + \u0d2e\u0d32\u0d2f\u0d3e\u0d33\u0d02"}
+
+
+def language_keyboard():
+    return [(label, f"lang:{code}") for code, label in LANGUAGES.items()] + [("\u2B05 Back to menu", "menu:home")]
 
 
 def questions_keyboard():

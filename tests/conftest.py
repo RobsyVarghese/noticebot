@@ -37,8 +37,9 @@ class FakeSender:
     def __init__(self, ok=True):
         self.ok, self.sent = ok, []
 
-    def __call__(self, chat_id, text):
+    def __call__(self, chat_id, text, buttons=None):
         self.sent.append((chat_id, text))
+        self.buttons = getattr(self, "buttons", []) + [buttons]
         return self.ok
 
 

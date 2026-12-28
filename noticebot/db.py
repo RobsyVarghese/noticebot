@@ -36,7 +36,16 @@ CREATE TABLE IF NOT EXISTS students (
     chat_id       INTEGER PRIMARY KEY,
     programme     TEXT,
     semester      TEXT,
-    subscribed_on TEXT
+    subscribed_on TEXT,
+    language      TEXT DEFAULT 'both'       -- en | ml | both
+);
+CREATE TABLE IF NOT EXISTS feedback (
+    feedback_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    notice_id   INTEGER NOT NULL REFERENCES notices(notice_id) ON DELETE CASCADE,
+    chat_id     INTEGER NOT NULL,
+    rating      INTEGER NOT NULL,           -- 1 = helpful, -1 = not helpful
+    created_at  TEXT,
+    UNIQUE(notice_id, chat_id)
 );
 CREATE TABLE IF NOT EXISTS deliveries (
     delivery_id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -68,6 +77,9 @@ class Repository:
         self.path = str(path)
         with self._c() as c:
             c.executescript(SCHEMA)
+            cols = {r["name"] for r in c.execute("PRAGMA table_info(students)")}
+            if "language" not in cols:      # older database: add the column in place
+                c.execute("ALTER TABLE students ADD COLUMN language TEXT DEFAULT 'both'")
 
     @contextmanager
     def _c(self):
@@ -169,6 +181,16 @@ class Repository:
                       " ON CONFLICT(chat_id) DO UPDATE SET programme=excluded.programme,"
                       " semester=excluded.semester", (chat_id, programme, semester, _now()))
 
+    def all_students(self):
+        with self._c() as c:
+            return [dict(r) for r in c.execute("SELECT * FROM students")]
+
+    def set_language(self, chat_id, language):
+        if language not in ("en", "ml", "both"):
+            raise ValueError("language must be en, ml or both")
+        with self._c() as c:
+            c.execute("UPDATE students SET language=? WHERE chat_id=?", (language, chat_id))
+
     def get_student(self, chat_id):
         with self._c() as c:
             r = c.execute("SELECT * FROM students WHERE chat_id=?", (chat_id,)).fetchone()
@@ -195,7 +217,37 @@ class Repository:
             c.execute("INSERT INTO deliveries(notice_id,chat_id,version,sent_at,status)"
                       " VALUES (?,?,?,?,?)", (notice_id, chat_id, version, _now(), status))
 
+    # ---------- feedback ----------
+    def set_feedback(self, notice_id, chat_id, rating):
+        """Store a student's rating (1 helpful, -1 not helpful); one per student per notice.
+        Returns False if the notice no longer exists."""
+        if rating not in (1, -1):
+            raise ValueError("rating must be 1 or -1")
+        if self.get_notice(notice_id) is None:
+            return False
+        with self._c() as c:
+            c.execute("INSERT INTO feedback(notice_id,chat_id,rating,created_at) VALUES (?,?,?,?)"
+                      " ON CONFLICT(notice_id,chat_id) DO UPDATE SET rating=excluded.rating,"
+                      " created_at=excluded.created_at", (notice_id, chat_id, rating, _now()))
+        return True
+
+    def feedback_summary(self):
+        with self._c() as c:
+            r = c.execute("SELECT COALESCE(SUM(rating=1),0) up, COALESCE(SUM(rating=-1),0) down"
+                          " FROM feedback").fetchone()
+        up, down = r["up"], r["down"]
+        total = up + down
+        return {"up": up, "down": down, "total": total,
+                "helpful_pct": round(100 * up / total) if total else 0}
+
     # ---------- deadlines ----------
+    def get_deadline(self, deadline_id):
+        with self._c() as c:
+            r = c.execute("SELECT d.deadline_id, d.description, d.due_date, n.title, n.url"
+                          " FROM deadlines d JOIN notices n ON n.notice_id=d.notice_id"
+                          " WHERE d.deadline_id=?", (deadline_id,)).fetchone()
+            return dict(r) if r else None
+
     def upcoming_deadlines(self, programme, semester, today=None):
         today = (today or date.today()).isoformat()
         with self._c() as c:
@@ -250,6 +302,11 @@ class Repository:
 
     # ---------- statistics ----------
     def stats(self):
+        out = self._stats()
+        out["feedback"] = self.feedback_summary()
+        return out
+
+    def _stats(self):
         with self._c() as c:
             one = lambda q: c.execute(q).fetchone()[0]
             by_status = {r["status"]: r["n"] for r in c.execute(
@@ -264,4 +321,5 @@ class Repository:
                 "deliveries_sent": one("SELECT COUNT(*) FROM deliveries WHERE status='sent'"),
                 "deliveries_failed": one("SELECT COUNT(*) FROM deliveries WHERE status='failed'"),
                 "recent_notices": recent,
+                "feedback": None,     # filled in below
             }

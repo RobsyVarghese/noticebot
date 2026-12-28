@@ -5,6 +5,7 @@ from werkzeug.security import generate_password_hash
 
 from noticebot import ai, bot_logic, broadcast, pipeline, scraper
 from noticebot.api import create_app
+from noticebot.db import Repository
 
 LISTING = '<ul><li><a class="n" href="/notice/1">Exam fee notice</a></li>' \
           '<li><a class="n" href="/files/2.pdf">Timetable</a></li><a href="/x">skip</a></ul>'
@@ -104,9 +105,9 @@ def test_failed_delivery_is_retried_not_duplicated(repo, llm):
     nid, _ = repo.upsert_notice("s", "t", "u", "h")
     repo.set_ai_result(nid, "en", "ml", "ALL", "ALL", [])
     fail, ok = [], []
-    broadcast.broadcast_notice(repo, lambda c, t: False, nid)
-    assert broadcast.broadcast_notice(repo, lambda c, t: True, nid) == (1, 0)
-    assert broadcast.broadcast_notice(repo, lambda c, t: True, nid) == (0, 0)
+    broadcast.broadcast_notice(repo, lambda c, t, buttons=None: False, nid)
+    assert broadcast.broadcast_notice(repo, lambda c, t, buttons=None: True, nid) == (1, 0)
+    assert broadcast.broadcast_notice(repo, lambda c, t, buttons=None: True, nid) == (0, 0)
 
 
 def test_reminders_fire_once_per_threshold(repo, send):
@@ -138,6 +139,7 @@ def test_deadlines_command_and_registration(repo):
     nid, _ = repo.upsert_notice("s", "Fee", "u", "h")
     repo.set_ai_result(nid, "en", "", "ALL", "ALL", [{"description": "Pay fee", "due_date": "2099-01-10"}])
     assert "10 Jan 2099" in bot_logic.deadlines_text(repo, 5)
+
 
 def test_question_answering_returns_original_link(repo, llm):
     nid, _ = repo.upsert_notice("s", "Exam fee notice", "https://c.edu/notice/1", "h")
@@ -192,3 +194,78 @@ def test_latest_notices_filtered_by_student(repo):
     repo.set_ai_result(b, "Other", "", "OTHER", "ALL", [])
     text = bot_logic.latest_text(repo, 9)
     assert "For me" in text and "Not for me" not in text
+
+
+# ---------- feedback, language, digest, calendar ----------
+def _notice_with_deadline(repo, programme="ALL", due="2099-01-10"):
+    nid, _ = repo.upsert_notice("s", "Exam fee", "u" + due, "h" + due)
+    repo.set_ai_result(nid, "Pay the exam fee.", "ഫീസ് അടയ്ക്കണം.", programme, "ALL",
+                       [{"description": "Last date for fee", "due_date": due}])
+    return nid
+
+
+def test_feedback_one_vote_per_student_and_summary(repo):
+    nid = _notice_with_deadline(repo)
+    assert repo.set_feedback(nid, 1, 1) and repo.set_feedback(nid, 2, -1)
+    assert repo.set_feedback(nid, 2, 1)                 # changing a vote replaces it
+    assert repo.feedback_summary() == {"up": 2, "down": 0, "total": 2, "helpful_pct": 100}
+    assert repo.set_feedback(9999, 1, 1) is False       # unknown notice
+    assert repo.stats()["feedback"]["up"] == 2
+
+
+def test_language_choice_controls_broadcast_text(repo, send):
+    for chat, lang in ((1, "en"), (2, "ml"), (3, "both")):
+        repo.upsert_student(chat, "BSc Computer Science", "3")
+        repo.set_language(chat, lang)
+    nid = _notice_with_deadline(repo)
+    broadcast.broadcast_notice(repo, send, nid)
+    text = dict(send.sent)
+    assert "Pay the exam fee." in text[1] and "ഫീസ്" not in text[1]
+    assert "ഫീസ്" in text[2] and "Pay the exam fee." not in text[2]
+    assert "Pay the exam fee." in text[3] and "ഫീസ്" in text[3]
+
+
+def test_old_database_gets_language_column(tmp_path):
+    import sqlite3
+    db = tmp_path / "old.db"
+    conn = sqlite3.connect(db)
+    conn.execute("CREATE TABLE students (chat_id INTEGER PRIMARY KEY, programme TEXT, semester TEXT,"
+                 " subscribed_on TEXT)")
+    conn.execute("INSERT INTO students VALUES (7,'BCom','1','2026-01-01')")
+    conn.commit(); conn.close()
+    r = Repository(db)                                  # migrates in place
+    assert r.get_student(7)["language"] == "both"
+    r.set_language(7, "ml")
+    assert r.get_student(7)["language"] == "ml"
+
+
+def test_notice_buttons_have_feedback_and_calendar(repo, send):
+    repo.upsert_student(1, "BSc Computer Science", "3")
+    nid = _notice_with_deadline(repo)
+    broadcast.broadcast_notice(repo, send, nid)
+    rows = send.buttons[0]
+    data = [d for row in rows for _, d in row]
+    assert f"fb:1:{nid}" in data and f"fb:-1:{nid}" in data
+    assert any(d.startswith("cal:") for d in data)
+    assert all(len(d) < 64 for d in data)
+
+
+def test_calendar_file_for_a_deadline(repo):
+    nid = _notice_with_deadline(repo, due="2099-01-10")
+    dl = repo.get_notice(nid)["deadlines"][0]
+    row = repo.get_deadline(dl["deadline_id"])
+    ics = bot_logic.deadline_ics(row)
+    assert ics.startswith("BEGIN:VCALENDAR") and ics.rstrip().endswith("END:VCALENDAR")
+    assert "DTSTART;VALUE=DATE:20990110" in ics and "DTEND;VALUE=DATE:20990111" in ics
+    assert "SUMMARY:Last date for fee" in ics and "\r\n" in ics
+
+
+def test_daily_digest_only_for_deadlines_this_week(repo, send):
+    repo.upsert_student(1, "BSc Computer Science", "3")
+    repo.upsert_student(2, "BCom", "1")
+    _notice_with_deadline(repo, programme="BSc Computer Science", due="2099-01-10")
+    soon = date(2099, 1, 5)          # deadline is 5 days away
+    assert broadcast.send_digests(repo, send, today=soon) == 1     # only the BSc CS student
+    assert send.sent[0][0] == 1 and "10 Jan 2099" in send.sent[0][1]
+    send.sent.clear()
+    assert broadcast.send_digests(repo, send, today=date(2098, 12, 1)) == 0   # too early
