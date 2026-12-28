@@ -1,9 +1,18 @@
 """Telegram command logic, independent of the telegram library so it is unit-testable."""
+from datetime import date
+
 from . import ai, config
 
 WELCOME = ("Welcome to NoticeBot! I send you college notices that apply to you, "
            "with English and Malayalam summaries, and remind you before deadlines.\n\n"
            "First choose your programme.")
+
+
+def _when(due_iso):
+    d = date.fromisoformat(due_iso)
+    n = (d - date.today()).days
+    label = "today" if n == 0 else "tomorrow" if n == 1 else f"in {n} days"
+    return f"{d.day} {d.strftime('%b %Y')} ({label})"
 
 
 def deadlines_text(repo, chat_id):
@@ -13,8 +22,9 @@ def deadlines_text(repo, chat_id):
     rows = repo.upcoming_deadlines(s["programme"], s["semester"])
     if not rows:
         return "No upcoming deadlines for you right now."
-    return "Upcoming deadlines:\n" + "\n".join(
-        f"- {r['due_date']}: {r['description']} ({r['title']})" for r in rows[:15])
+    blocks = [f"\U0001F4C5 {_when(r['due_date'])}\n{r['description']}\nNotice: {r['title']}"
+              for r in rows[:15]]
+    return "Upcoming deadlines (soonest first):\n\n" + "\n\n".join(blocks)
 
 
 def search_text(repo, query):

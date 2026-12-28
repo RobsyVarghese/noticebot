@@ -137,8 +137,7 @@ def test_deadlines_command_and_registration(repo):
     assert "semester 3" in msg and repo.get_student(5)["semester"] == "3"
     nid, _ = repo.upsert_notice("s", "Fee", "u", "h")
     repo.set_ai_result(nid, "en", "", "ALL", "ALL", [{"description": "Pay fee", "due_date": "2099-01-10"}])
-    assert "2099-01-10" in bot_logic.deadlines_text(repo, 5)
-
+    assert "10 Jan 2099" in bot_logic.deadlines_text(repo, 5)
 
 def test_question_answering_returns_original_link(repo, llm):
     nid, _ = repo.upsert_notice("s", "Exam fee notice", "https://c.edu/notice/1", "h")
